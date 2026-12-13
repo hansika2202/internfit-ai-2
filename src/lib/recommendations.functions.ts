@@ -28,7 +28,7 @@ export const getSbertRecommendations = createServerFn({
   })
   .handler(async ({ data }) => {
     const servingUrl =
-      process.env["MLFLOW_SERVING_URL"] ?? "http://127.0.0.1:5001";
+  process.env["MLFLOW_SERVING_URL"] ?? "https://internfit-ml-api.onrender.com";
 
     const response = await fetch(`${servingUrl}/invocations`, {
       method: "POST",
