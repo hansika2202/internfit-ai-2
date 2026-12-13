@@ -59,8 +59,33 @@ function BriefcaseIcon() {
   return <svg aria-hidden="true" className="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="7" width="18" height="14" rx="2" /><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18m-11 0v2h4v-2" /></svg>;
 }
 
-export function OpportunityGrid({ recommendations, savedIds, onSave, showGaps = true }: {
-  recommendations: Recommendation[]; savedIds?: string[]; onSave?: (internship: Internship) => void; showGaps?: boolean;
+
+export function OpportunityGrid({
+  recommendations,
+  savedIds,
+  onSave,
+  showGaps = true,
+}: {
+  recommendations: Recommendation[];
+  savedIds?: string[];
+  onSave?: (internship: Internship) => void;
+  showGaps?: boolean;
 }) {
-  return <div className="grid gap-4">{recommendations.map((recommendation) => <OpportunityCard key={recommendation.internship.id} recommendation={recommendation} saved={savedIds?.includes(recommendation.internship.id)} onSave={onSave ? () => onSave(recommendation.internship) : undefined} showGaps={showGaps} />)}</div>;
+  return (
+    <div className="grid gap-4">
+      {recommendations.map((recommendation) => (
+        <OpportunityCard
+          key={recommendation.internship.id}
+          recommendation={recommendation}
+          {...(savedIds !== undefined
+            ? { saved: savedIds.includes(recommendation.internship.id) }
+            : {})}
+          {...(onSave !== undefined
+            ? { onSave: () => onSave(recommendation.internship) }
+            : {})}
+          showGaps={showGaps}
+        />
+      ))}
+    </div>
+  );
 }

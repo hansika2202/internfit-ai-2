@@ -23,6 +23,23 @@ export const Route = createFileRoute("/profile")({
   ] }), component: ProfilePage,
 });
 
+const SPECIALIZATIONS = [
+  "Computer Science and Engineering", "Artificial Intelligence and Machine Learning",
+  "Artificial Intelligence and Data Science", "Information Science and Engineering",
+  "Information Technology", "Electronics and Communication Engineering",
+  "Electrical and Electronics Engineering", "Mechanical Engineering",
+  "Civil Engineering", "Data Science", "Cyber Security",
+  "Computer Science and Business Systems", "Robotics and Automation",
+  "Biotechnology", "Business Administration", "Commerce", "Mathematics", "Physics",
+];
+
+const PREFERRED_LOCATIONS = [
+  "Bengaluru", "Mumbai", "Delhi", "Pune", "Hyderabad", "Chennai",
+  "Kolkata", "Ahmedabad", "Jaipur", "Chandigarh", "Kochi", "Coimbatore",
+  "Mysuru", "Mangaluru", "Noida", "Gurugram", "Bhubaneswar", "Indore",
+  "Remote",
+];
+
 const emptyProfile: StudentProfile = {
   fullName: "", email: "", degree: "", branch: "", currentYear: "", graduationYear: "", qualification: "", category: "",
   skills: [], softSkills: Object.fromEntries(SOFT_SKILLS.map((skill) => [skill, 3])),
@@ -129,7 +146,16 @@ function ProfilePage() {
             <Field label="Full name" required><Input autoComplete="name" maxLength={100} value={profile.fullName} onChange={(event) => update("fullName", event.target.value)} /></Field>
             <Field label="Email address" required><Input type="email" autoComplete="email" maxLength={255} value={profile.email} onChange={(event) => update("email", event.target.value)} /></Field>
             <Field label="Degree" required><select className="field-select" value={profile.degree} onChange={(event) => update("degree", event.target.value)}><option value="">Select degree</option>{["B.Tech", "B.E.", "BCA", "B.Sc.", "MBA", "Other"].map((degree) => <option key={degree}>{degree}</option>)}</select></Field>
-            <Field label="Branch or specialization" required><Input maxLength={100} placeholder="e.g. Computer Science" value={profile.branch} onChange={(event) => update("branch", event.target.value)} /></Field>
+            <Field label="Branch or specialization" required>
+              <select className="field-select" value={SPECIALIZATIONS.includes(profile.branch) ? profile.branch : profile.branch ? "Other" : ""} onChange={(event) => update("branch", event.target.value)}>
+                <option value="">Select specialization</option>
+                {SPECIALIZATIONS.map((branch) => <option key={branch} value={branch}>{branch}</option>)}
+                <option value="Other">Other (specify)</option>
+              </select>
+              {(profile.branch === "Other" || (profile.branch !== "" && !SPECIALIZATIONS.includes(profile.branch))) && (
+                <Input className="mt-2" maxLength={100} placeholder="Enter your specialization" value={profile.branch === "Other" ? "" : profile.branch} onChange={(event) => update("branch", event.target.value || "Other")} />
+              )}
+            </Field>
             <Field label="Current year of study" required><select className="field-select" value={profile.currentYear} onChange={(event) => update("currentYear", event.target.value)}><option value="">Select year</option>{[1, 2, 3, 4, 5, 6].map((year) => <option key={year} value={year}>Year {year}</option>)}</select></Field>
             <Field label="Expected graduation" required><Input inputMode="numeric" placeholder="e.g. 2027" maxLength={4} value={profile.graduationYear} onChange={(event) => update("graduationYear", event.target.value.replace(/\D/g, ""))} /></Field>
             <Field label="Current qualification" required><select className="field-select" value={profile.qualification} onChange={(event) => update("qualification", event.target.value)}><option value="">Select qualification</option>{["Undergraduate", "Graduate", "Diploma", "Postgraduate", "Other"].map((item) => <option key={item}>{item}</option>)}</select></Field>
@@ -148,7 +174,16 @@ function ProfilePage() {
 
         {step === 3 && <div><div><h2 className="text-lg font-bold">Your internship preferences</h2><p className="mt-1 text-sm text-muted-foreground">These help sort your opportunities, not determine eligibility.</p></div><div className="mt-5 grid gap-4 sm:grid-cols-2">
           <Field label="Preferred sector"><select className="field-select" value={profile.sector} onChange={(event) => update("sector", event.target.value)}><option value="">Open to all sectors</option>{SECTORS.map((sector) => <option key={sector}>{sector}</option>)}</select></Field>
-          <Field label="Preferred location"><Input maxLength={120} placeholder="e.g. Bengaluru, Remote" value={profile.location} onChange={(event) => update("location", event.target.value)} /></Field>
+          <Field label="Preferred location">
+            <select className="field-select" value={PREFERRED_LOCATIONS.includes(profile.location) ? profile.location : profile.location ? "Other" : ""} onChange={(event) => update("location", event.target.value)}>
+              <option value="">Any location</option>
+              {PREFERRED_LOCATIONS.map((location) => <option key={location} value={location}>{location}</option>)}
+              <option value="Other">Other (specify)</option>
+            </select>
+            {(profile.location === "Other" || (profile.location !== "" && !PREFERRED_LOCATIONS.includes(profile.location))) && (
+              <Input className="mt-2" maxLength={120} placeholder="Enter your preferred city or location" value={profile.location === "Other" ? "" : profile.location} onChange={(event) => update("location", event.target.value || "Other")} />
+            )}
+          </Field>
           <Field label="Work preference"><select className="field-select" value={profile.workMode} onChange={(event) => update("workMode", event.target.value as WorkMode | "Any")}><option value="Any">Any work mode</option>{["Remote", "Hybrid", "Onsite"].map((mode) => <option key={mode}>{mode}</option>)}</select></Field>
           <Field label="Preferred duration"><select className="field-select" value={profile.duration} onChange={(event) => update("duration", event.target.value)}><option value="Any">Any duration</option>{["4 weeks", "6 weeks", "8 weeks", "10 weeks", "12 weeks", "16 weeks"].map((item) => <option key={item}>{item}</option>)}</select></Field>
           <Field label="Career interests" className="sm:col-span-2"><textarea className="field-textarea" maxLength={500} rows={4} placeholder="What kind of work would you like to explore?" value={profile.careerInterests} onChange={(event) => update("careerInterests", event.target.value)} /></Field>

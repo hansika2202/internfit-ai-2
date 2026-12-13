@@ -30,3 +30,22 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Python virtual environments
+.venv/
+venv/
+
+# MLflow local tracking data
+mlartifacts/
+mlflow.db
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Build and deployment files
+.output/
+.wrangler/
+node_modules/
+__pycache__/
+*.pyc
